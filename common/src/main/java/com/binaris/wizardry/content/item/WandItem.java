@@ -348,7 +348,9 @@ public class WandItem extends Item implements ICastItem, IManaItem, IWorkbenchIt
     /// @param upgrade The upgrade item stack being applied
     protected void applySpecialUpgrade(@Nullable Player player, ItemStack wand, ItemStack upgrade) {
         Item specialUpgrade = upgrade.getItem();
-        int maxUpgrades = tier.getUpgradeLimit() + (element == Elements.MAGIC ? EBServerConfig.NON_ELEMENTAL_UPGRADE_BONUS.get() : 0);
+        // Plain wands are registered without an element (null); they count as Magic wands here
+        boolean magic = element == null || element == Elements.MAGIC;
+        int maxUpgrades = tier.getUpgradeLimit() + (magic ? EBServerConfig.NON_ELEMENTAL_UPGRADE_BONUS.get() : 0);
 
         if (CastItemDataHelper.getTotalUpgrades(wand) >= maxUpgrades || CastItemDataHelper.getUpgradeLevel(wand, specialUpgrade) >= EBServerConfig.UPGRADE_STACK_LIMIT.get()) {
             return;

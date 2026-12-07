@@ -47,4 +47,16 @@ public class WandTest {
         EBTestCentral.Wand.siphonUpgradePlayerKillMob(helper);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void plainWandExtraUpgradeSlots(GameTestHelper helper) {
+        EBTestCentral.Wand.plainWandExtraUpgradeSlots(helper);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void plainWandMagicPotency(GameTestHelper helper) {
+        EBTestCentral.Wand.plainWandMagicPotency(helper);
+        helper.succeed();
+    }
 }
