@@ -1,11 +1,13 @@
 package com.binaris.wizardry.content.spell.abstr;
 
 import com.binaris.wizardry.api.content.data.MinionData;
+import com.binaris.wizardry.api.content.event.MinionSummonEvent;
 import com.binaris.wizardry.api.content.spell.Spell;
 import com.binaris.wizardry.api.content.spell.internal.*;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.util.BlockUtil;
 import com.binaris.wizardry.content.spell.DefaultProperties;
+import com.binaris.wizardry.core.event.WizardryEventBus;
 import com.binaris.wizardry.core.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -135,6 +137,7 @@ public class MinionSpell<T extends Mob> extends Spell {
             return false;
         }
 
+        int spawned = 0;
         if (!ctx.world().isClientSide) {
             for (int i = 0; i < property(DefaultProperties.MINION_COUNT); i++) {
                 T minion = minionFactory.apply(ctx.world());
@@ -142,9 +145,16 @@ public class MinionSpell<T extends Mob> extends Spell {
                 setLifetime(minion, (int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.MINION_LIFETIME).floatValue())));
                 this.addMinionExtras(minion, ctx, i);
 
+                MinionData data = Services.OBJECT_DATA.getMinionData(minion);
+                if (WizardryEventBus.fireEvent(new MinionSummonEvent.Pre(minion, data, this, ctx.caster(), ctx))) continue;
+
                 ctx.world().addFreshEntity(minion);
+                WizardryEventBus.fireEvent(new MinionSummonEvent.Post(minion, data, this, ctx.caster(), ctx));
+                spawned++;
             }
         }
+
+        if (!ctx.world().isClientSide && spawned == 0) return false;
 
         this.playSound(ctx.world(), ctx.x() - ctx.direction().getStepX(), ctx.y() - ctx.direction().getStepY(), ctx.z() - ctx.direction().getStepZ(), ctx.castingTicks(), ctx.duration());
         return true;
@@ -161,6 +171,7 @@ public class MinionSpell<T extends Mob> extends Spell {
     protected boolean spawnMinions(CastContext ctx) {
         if (ctx.world().isClientSide) return true; // No need to go further on the client side
 
+        int spawned = 0;
         for (int i = 0; i < property(DefaultProperties.MINION_COUNT); i++) {
             int range = property(DefaultProperties.SUMMON_RADIUS);
             BlockPos pos = BlockUtil.findNearbyFloorSpace(ctx.caster(), range, range * 2);
@@ -200,9 +211,14 @@ public class MinionSpell<T extends Mob> extends Spell {
             minion.setHealth(minion.getMaxHealth());
             minion.finalizeSpawn((ServerLevelAccessor) ctx.world(), ctx.world().getCurrentDifficultyAt(pos), MobSpawnType.MOB_SUMMONED, null, null);
             this.addMinionExtras(minion, ctx, i);
+
+            if (WizardryEventBus.fireEvent(new MinionSummonEvent.Pre(minion, data, this, ctx.caster(), ctx))) continue;
+
             ctx.world().addFreshEntity(minion);
+            WizardryEventBus.fireEvent(new MinionSummonEvent.Post(minion, data, this, ctx.caster(), ctx));
+            spawned++;
         }
-        return true;
+        return spawned > 0;
     }
 
     /// Sets the lifetime of the minion on the MinionData. this gives you the opportunity to modify the lifetime of the

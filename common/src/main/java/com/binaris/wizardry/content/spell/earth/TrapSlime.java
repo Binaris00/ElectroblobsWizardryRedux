@@ -2,6 +2,7 @@ package com.binaris.wizardry.content.spell.earth;
 
 import com.binaris.wizardry.api.client.ParticleBuilder;
 import com.binaris.wizardry.api.content.data.MinionData;
+import com.binaris.wizardry.api.content.event.MinionSummonEvent;
 import com.binaris.wizardry.api.content.spell.SpellAction;
 import com.binaris.wizardry.api.content.spell.SpellTypes;
 import com.binaris.wizardry.api.content.spell.internal.CastContext;
@@ -10,6 +11,7 @@ import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.content.entity.living.MagicSlime;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.RaySpell;
+import com.binaris.wizardry.core.event.WizardryEventBus;
 import com.binaris.wizardry.core.platform.Services;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
@@ -52,7 +54,10 @@ public class TrapSlime extends RaySpell {
             data.setShouldFollowOwner(false);
             data.setLifetime((int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.DURATION).floatValue())));
 
+            if (WizardryEventBus.fireEvent(new MinionSummonEvent.Pre(slime, data, this, ctx.caster(), ctx))) return true;
+
             ctx.world().addFreshEntity(slime);
+            WizardryEventBus.fireEvent(new MinionSummonEvent.Post(slime, data, this, ctx.caster(), ctx));
         }
 
         return true;

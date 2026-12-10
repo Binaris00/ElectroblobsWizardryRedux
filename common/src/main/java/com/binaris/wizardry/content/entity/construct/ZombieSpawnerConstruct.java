@@ -3,9 +3,11 @@ package com.binaris.wizardry.content.entity.construct;
 import com.binaris.wizardry.api.client.ParticleBuilder;
 import com.binaris.wizardry.api.content.data.MinionData;
 import com.binaris.wizardry.api.content.entity.construct.MagicConstructEntity;
+import com.binaris.wizardry.api.content.event.MinionSummonEvent;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.necromancy.ZombieApocalypse;
+import com.binaris.wizardry.core.event.WizardryEventBus;
 import com.binaris.wizardry.core.platform.Services;
 import com.binaris.wizardry.setup.registries.EBEntities;
 import com.binaris.wizardry.setup.registries.EBSounds;
@@ -72,7 +74,10 @@ public class ZombieSpawnerConstruct extends MagicConstructEntity {
 
                 zombie.setHealth(zombie.getMaxHealth());
                 zombie.invulnerableTime = 30;
-                level().addFreshEntity(zombie);
+                if (!WizardryEventBus.fireEvent(new MinionSummonEvent.Pre(zombie, data, Spells.ZOMBIE_APOCALYPSE, getCaster(), null))) {
+                    level().addFreshEntity(zombie);
+                    WizardryEventBus.fireEvent(new MinionSummonEvent.Post(zombie, data, Spells.ZOMBIE_APOCALYPSE, getCaster(), null));
+                }
             }
 
             spawnTimer += Spells.ZOMBIE_APOCALYPSE.property(ZombieApocalypse.MINION_SPAWN_INTERVAL) + random.nextInt(20);
