@@ -87,7 +87,7 @@ public class QuickArtifactEffect implements IArtifactEffect {
             @Override
             public void onHurtEntity(LivingEntity user, LivingEntity damagedEntity, DamageSource source, AtomicDouble amount, AtomicBoolean canceled, ArtifactEffectContext context) {
                 if (!source.isIndirect() && source.getEntity() instanceof LivingEntity living &&
-                        living.getMainHandItem().getItem() instanceof WandItem wand && wand.getElement() == element) {
+                        living.getMainHandItem().getItem() instanceof WandItem wand && wand.getElement(living.getMainHandItem()) == element) {
                     if (effect != null) damagedEntity.addEffect(new MobEffectInstance(effect, ticks, level));
                     else damagedEntity.setSecondsOnFire(ticks / 20);
                 }

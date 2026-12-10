@@ -5,6 +5,7 @@ import com.binaris.wizardry.api.content.data.WizardData;
 import com.binaris.wizardry.api.content.event.SpellCastEvent;
 import com.binaris.wizardry.api.content.item.IElementValue;
 import com.binaris.wizardry.api.content.item.ITierValue;
+import com.binaris.wizardry.api.content.spell.Element;
 import com.binaris.wizardry.api.content.spell.Spell;
 import com.binaris.wizardry.api.content.spell.internal.PlayerCastContext;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
@@ -13,6 +14,7 @@ import com.binaris.wizardry.core.event.WizardryEventBus;
 import com.binaris.wizardry.core.networking.s2c.SpellCastS2C;
 import com.binaris.wizardry.core.platform.Services;
 import com.binaris.wizardry.setup.registries.EBItems;
+import com.binaris.wizardry.setup.registries.Elements;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -103,7 +105,10 @@ public final class CastItemUtils {
         float progressionModifier = wizardData.countRecentCasts(spell) < (EBServerConfig.MAX_RECENT_SPELLS.get() * 0.6) ? 1.0f : 0.5f;
 
         if (stack.getItem() instanceof IElementValue elementValue && stack.getItem() instanceof ITierValue tierValue) {
-            if (elementValue.getElement() == spell.getElement()) {
+            // Plain wands are registered without an element; they are Magic wands (see RegistryUtils.getWand)
+            Element element = elementValue.getElement(stack);
+            if (element == null) element = Elements.MAGIC;
+            if (element == spell.getElement()) {
                 modifiers.multiplyTotal(SpellModifiers.POTENCY, 1.0f + (tierValue.getTier(stack).getLevel() + 1) * EBServerConfig.POTENCY_INCREASE_PER_TIER.get());
                 progressionModifier *= 1.2f;
             }

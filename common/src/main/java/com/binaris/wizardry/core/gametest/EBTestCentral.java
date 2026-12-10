@@ -239,6 +239,16 @@ public final class EBTestCentral {
         public static void siphonUpgradePlayerKillMob(GameTestHelper helper) {
             WandTestHandler.siphonUpgradePlayerKillMob(helper);
         }
+
+        /// Plain (Magic) wands get the non-elemental bonus upgrade slots.
+        public static void plainWandExtraUpgradeSlots(GameTestHelper helper) {
+            WandTestHandler.plainWandExtraUpgradeSlots(helper);
+        }
+
+        /// Plain (Magic) wands give the element potency bonus to Magic spells.
+        public static void plainWandMagicPotency(GameTestHelper helper) {
+            WandTestHandler.plainWandMagicPotency(helper);
+        }
     }
 
     public static class BookshelfLectern {
