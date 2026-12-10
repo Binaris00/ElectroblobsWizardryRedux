@@ -8,6 +8,7 @@ import com.binaris.wizardry.api.content.spell.Element;
 import com.binaris.wizardry.api.content.spell.Spell;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.util.*;
+import com.binaris.wizardry.setup.registries.Elements;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.ChatFormatting;
@@ -88,7 +89,7 @@ public class WizardArmorItem extends ArmorItem implements IManaItem, ICustomDama
         ItemStack armorStack = caster.getItemBySlot(armor.getEquipmentSlot());
         if (armor.getMana(armorStack) == 0) return;
 
-        if (spell.getElement() == armor.getElement()) {
+        if (spell.getElement() == armor.getEffectiveElement()) {
             modifiers.multiplyTotal(SpellModifiers.COST, 1.0f - armor.getWizardArmorType().getElementalCostReduction());
         }
 
@@ -103,10 +104,8 @@ public class WizardArmorItem extends ArmorItem implements IManaItem, ICustomDama
 
     @Override
     public void appendHoverText(@NotNull ItemStack stack, Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag advanced) {
-        if (getElement() != null) {
-            tooltip.add(Component.translatable("item.%s.wizard_armor.element_cost_reduction".formatted(WizardryMainMod.MOD_ID),
-                    (int) (this.getWizardArmorType().getElementalCostReduction() * 100), getElement().getDescriptionFormatted().getString()).withStyle(ChatFormatting.DARK_GRAY));
-        }
+        tooltip.add(Component.translatable("item.%s.wizard_armor.element_cost_reduction".formatted(WizardryMainMod.MOD_ID),
+                (int) (this.getWizardArmorType().getElementalCostReduction() * 100), getEffectiveElement().getDescriptionFormatted().getString()).withStyle(ChatFormatting.DARK_GRAY));
 
         if (this.getWizardArmorType().getCooldownReduction() > 0) {
             tooltip.add(Component.translatable("item.%s.wizard_armor.cooldown_reduction".formatted(WizardryMainMod.MOD_ID),
@@ -186,6 +185,14 @@ public class WizardArmorItem extends ArmorItem implements IManaItem, ICustomDama
     @Override
     public Element getElement() {
         return element;
+    }
+
+    /// Returns the element used when comparing against a spell's element. Armor without an element counts as
+    /// [Elements#MAGIC].
+    ///
+    /// @return The element used for spell bonus comparisons.
+    public Element getEffectiveElement() {
+        return element == null ? Elements.MAGIC : element;
     }
 
     /// @deprecated Receptacle placement is now driven by imbuement altar recipes; see
