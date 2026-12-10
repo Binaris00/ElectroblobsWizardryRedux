@@ -5,6 +5,8 @@ import com.binaris.wizardry.api.client.ParticleBuilder;
 import com.binaris.wizardry.api.client.util.ClientUtils;
 import com.binaris.wizardry.api.client.util.GlyphClientHandler;
 import com.binaris.wizardry.api.content.spell.Spell;
+import com.binaris.wizardry.api.content.util.VecUtils;
+import com.binaris.wizardry.client.effect.BookshelfHighlightRender;
 import com.binaris.wizardry.client.gui.elements.SpellInfoRenderer;
 import com.binaris.wizardry.content.block.LecternBookshelfUtils;
 import com.binaris.wizardry.content.blockentity.MagicLecternBlockEntity;
@@ -62,6 +64,10 @@ public class MagicLecternScreen extends Screen {
     private static final int SPELL_BUTTON_INSET_X = 23;
     private static final int SPELL_BUTTON_INSET_Y = 44;
     private static final int SPELL_BUTTON_SPACING = 38;
+
+    private static final int DUST_PER_FACE = 8;
+    private static final double DUST_RADIUS = 0.2;
+    private static final float DUST_SCALE = 1.35F;
 
     private final BlockPos lecternPos;
 
@@ -463,21 +469,18 @@ public class MagicLecternScreen extends Screen {
                 this.minecraft.level, this.lecternPos, this.currentSpell);
 
         this.onClose();
+        BookshelfHighlightRender.show(this.minecraft.level, shelves);
 
         for (BlockPos shelf : shelves) {
             for (Direction side : Direction.values()) {
-                Vec3 faceCentre = Vec3.atCenterOf(shelf)
-                        .add(side.getStepX() * 0.52, side.getStepY() * 0.52, side.getStepZ() * 0.52);
-
-                for (int i = 0; i < 4; i++) {
-                    double offsetX = (this.minecraft.level.random.nextDouble() - 0.5) * 0.35;
-                    double offsetY = (this.minecraft.level.random.nextDouble() - 0.5) * 0.35;
-                    double offsetZ = (this.minecraft.level.random.nextDouble() - 0.5) * 0.35;
-
-                    ParticleBuilder.create(EBParticles.DUST)
-                            .pos(faceCentre.x + offsetX, faceCentre.y + offsetY, faceCentre.z + offsetZ)
+                Vec3 dustCentre = VecUtils.getFaceCentre(shelf, side)
+                        .add(new Vec3(side.step()).scale(DUST_RADIUS + 0.01));
+                for (int i = 0; i < DUST_PER_FACE; i++) {
+                    ParticleBuilder.create(EBParticles.DUST, this.minecraft.level.random,
+                                    dustCentre.x, dustCentre.y, dustCentre.z, DUST_RADIUS)
                             .color(0.9F, 0.5F, 0.8F)
                             .fade(0.7F, 0, 1)
+                            .scale(DUST_SCALE)
                             .face(side)
                             .gravity(false)
                             .spawn(this.minecraft.level);

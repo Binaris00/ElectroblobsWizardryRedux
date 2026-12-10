@@ -2,6 +2,7 @@ package com.binaris.wizardry.client;
 
 import com.binaris.wizardry.api.content.spell.SpellAction;
 import com.binaris.wizardry.client.effect.ArcaneLockRender;
+import com.binaris.wizardry.client.effect.BookshelfHighlightRender;
 import com.binaris.wizardry.client.effect.ContainmentFieldRender;
 import com.binaris.wizardry.client.effect.WingsRender;
 import com.binaris.wizardry.core.config.ConfigManager;
@@ -68,7 +69,7 @@ public final class WizardryFabricClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.DARK_OAK_LECTERN.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.IMBUEMENT_ALTAR.get(), RenderType.cutoutMipped());
 
-        WorldRenderEvents.AFTER_TRANSLUCENT.register(this::renderContainmentField);
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(this::renderWorldEffects);
 
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             Services.NETWORK_HELPER.sendToServer(new RequestPlayerDataSyncC2S());
@@ -79,9 +80,10 @@ public final class WizardryFabricClient implements ClientModInitializer {
         });
     }
 
-    private void renderContainmentField(WorldRenderContext ctx) {
+    private void renderWorldEffects(WorldRenderContext ctx) {
         ContainmentFieldRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
         ArcaneLockRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
         WingsRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
+        BookshelfHighlightRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
     }
 }
