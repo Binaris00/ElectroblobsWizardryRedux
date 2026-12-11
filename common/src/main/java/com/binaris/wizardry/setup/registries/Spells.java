@@ -172,7 +172,7 @@ public final class Spells {
     public static final Spell HAILSTORM;
     // lightning web
     // summon storm elemental
-    // earthquake
+    public static final Spell EARTHQUAKE;
     public static final Spell FONT_OF_MANA;
     // mine
     public static final Spell CONJURE_BLOCK;
@@ -858,6 +858,8 @@ public final class Spells {
         SUMMON_SKELETON_LEGION = spell("summon_skeleton_legion", SummonSkeletonLegion::new);
 
         TORNADO = spell("tornado", Tornado::new);
+
+        EARTHQUAKE = spell("earthquake", Earthquake::new);
 
         WARD = spell("ward", () -> new BuffSpell( 0.75f, 0.6f, 0.8f, EBMobEffects.WARD).assignProperties(
                 SpellProperties.builder()

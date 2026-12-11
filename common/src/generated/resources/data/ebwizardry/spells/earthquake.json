@@ -1,0 +1,28 @@
+{
+  "type": "ebwizardry:attack",
+  "base_properties": {
+    "damage": 4.0,
+    "effect_duration": 400,
+    "effect_radius": 12,
+    "effect_strength": 1,
+    "knockback": 1.2,
+    "spread_speed": 0.4
+  },
+  "chargeup": 25,
+  "cooldown": 250,
+  "cost": 75,
+  "element": "ebwizardry:earth",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:point_down",
+  "tier": "ebwizardry:master"
+}

@@ -63,6 +63,7 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.BLIZZARD, BlankRenderer::new);
         registerEntityRender(EBEntities.ICE_SPICKES, IceSpikeRenderer::new);
         registerEntityRender(EBEntities.TORNADO, BlankRenderer::new);
+        registerEntityRender(EBEntities.EARTHQUAKE, EarthquakeRenderer::new);
         registerEntityRender(EBEntities.BUBBLE, BubbleRenderer::new);
         registerEntityRender(EBEntities.HAILSTORM, BlankRenderer::new);
         registerEntityRender(EBEntities.DECAY, DecayRenderer::new);
