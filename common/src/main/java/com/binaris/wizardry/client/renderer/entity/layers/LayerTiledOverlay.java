@@ -99,6 +99,12 @@ public abstract class LayerTiledOverlay<T extends LivingEntity, M extends Entity
         return 0xFFFFFF;
     }
 
+    /// Returns the packed lightmap coordinates used to render the overlay. Layers that should glow can override this
+    /// and return [net.minecraft.client.renderer.LightTexture#FULL_BRIGHT].
+    protected int getPackedLight(int packedLight) {
+        return packedLight;
+    }
+
     @Override
     public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, T entity,
                        float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
@@ -125,7 +131,7 @@ public abstract class LayerTiledOverlay<T extends LivingEntity, M extends Entity
             model.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
             int colour = getColor(entity, partialTicks);
-            model.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY,
+            model.renderToBuffer(poseStack, vertexConsumer, getPackedLight(packedLight), OverlayTexture.NO_OVERLAY,
                     (colour >> 16 & 255) / 255f, (colour >> 8 & 255) / 255f, (colour & 255) / 255f, 1.0f);
         } finally {
             for (ModelPart part : hiddenParts) {

@@ -1,5 +1,6 @@
 package com.binaris.wizardry.core.mixin.client;
 
+import com.binaris.wizardry.client.renderer.entity.layers.LayerDisintegrateAnimation;
 import com.binaris.wizardry.client.renderer.entity.layers.LayerSummonAnimation;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.RenderType;
@@ -16,11 +17,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
-/// Adds the summon appear/disappear overlay layer to every living entity renderer, and hides the normal model while a
-/// minion is appearing or disappearing (only the overlay is shown during those ticks).
+/// Adds the summon appear/disappear overlay and disintegration layers to every living entity renderer, and hides the
+/// normal model while one of those animations is playing.
 ///
-/// This is a common mixin loaded by both Fabric and Forge, so no per-loader registration is needed: minions are
-/// arbitrary mobs, so the layer has to be present on every `LivingEntityRenderer` anyway.
+/// This is a common mixin loaded by both Fabric and Forge, so no per-loader registration is needed: minions and
+/// disintegrated entities are arbitrary mobs, so the layers have to be present on every `LivingEntityRenderer` anyway.
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extends EntityModel<T>> {
 
@@ -29,12 +30,14 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void EBWIZARDRY$addSummonAnimationLayer(CallbackInfo ci) {
-        this.layers.add(new LayerSummonAnimation<T, M>((RenderLayerParent<T, M>) (Object) this));
+        RenderLayerParent<T, M> parent = (RenderLayerParent<T, M>) (Object) this;
+        this.layers.add(new LayerSummonAnimation<T, M>(parent));
+        this.layers.add(new LayerDisintegrateAnimation<T, M>(parent));
     }
 
     @Inject(method = "getRenderType", at = @At("HEAD"), cancellable = true)
-    private void EBWIZARDRY$hideModelDuringSummonAnimation(LivingEntity entity, boolean bodyVisible, boolean invisibleToPlayer, boolean glowing, CallbackInfoReturnable<RenderType> cir) {
-        if (LayerSummonAnimation.shouldHideModel(entity)) {
+    private void EBWIZARDRY$hideModelDuringOverlayAnimation(LivingEntity entity, boolean bodyVisible, boolean invisibleToPlayer, boolean glowing, CallbackInfoReturnable<RenderType> cir) {
+        if (LayerSummonAnimation.shouldHideModel(entity) || LayerDisintegrateAnimation.shouldHideModel(entity)) {
             cir.setReturnValue(null);
         }
     }

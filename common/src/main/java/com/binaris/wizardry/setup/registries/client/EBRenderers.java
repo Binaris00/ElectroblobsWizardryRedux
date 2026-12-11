@@ -53,6 +53,7 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.SMOKE_BOMB, ThrownItemRenderer::new);
         registerEntityRender(EBEntities.THUNDERBOLT, BlankRenderer::new);
         registerEntityRender(EBEntities.MAGIC_MISSILE, (ctx -> new MagicArrowRenderer<>(ctx, WizardryMainMod.location("textures/entity/magic_missile.png"))));
+        registerEntityRender(EBEntities.EMBER, (ctx -> new MagicProjectileRenderer<>(ctx, WizardryMainMod.location("textures/entity/ember.png"), true, 0.35f)));
         registerEntityRender(EBEntities.DART, (ctx -> new MagicArrowRenderer<>(ctx, WizardryMainMod.location("textures/entity/dart.png"))));
         registerEntityRender(EBEntities.ICE_SHARD, (ctx -> new MagicArrowRenderer<>(ctx, WizardryMainMod.location("textures/entity/ice_shard.png"))));
         registerEntityRender(EBEntities.LIGHTNING_ARROW, (ctx -> new MagicArrowRenderer<>(ctx, WizardryMainMod.location("textures/entity/lightning_arrow.png"))));

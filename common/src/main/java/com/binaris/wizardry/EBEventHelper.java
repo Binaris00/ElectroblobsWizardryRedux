@@ -9,10 +9,12 @@ import com.binaris.wizardry.content.Forfeit;
 import com.binaris.wizardry.content.WizardryAttributeModifier;
 import com.binaris.wizardry.content.data.SpellGlyphData;
 import com.binaris.wizardry.content.effect.ContainmentEffect;
+import com.binaris.wizardry.content.effect.DisintegrationMobEffect;
 import com.binaris.wizardry.content.entity.construct.BubbleConstruct;
 import com.binaris.wizardry.content.item.RandomSpellBookItem;
 import com.binaris.wizardry.content.item.WandUpgradeItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
+import com.binaris.wizardry.content.spell.fire.Disintegration;
 import com.binaris.wizardry.content.spell.lightning.Charge;
 import com.binaris.wizardry.content.spell.necromancy.CurseOfSoulbinding;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
@@ -83,6 +85,7 @@ public final class EBEventHelper {
         bus.register(EBLivingTick.class, DataEvents::onMinionTick);
         bus.register(EBLivingTick.class, DataEvents::onPlayerTick);
         bus.register(EBLivingTick.class, ContainmentEffect::onLivingUpdateEvent);
+        bus.register(EBLivingTick.class, DisintegrationMobEffect::onLivingTick);
     }
 
     private static void onSpellDiscovery(WizardryEventBus bus) {
@@ -122,6 +125,7 @@ public final class EBEventHelper {
         bus.register(EBLivingDeathEvent.class, MagicMobEffect.EventCaller::callKillEntity);
         bus.register(EBLivingDeathEvent.class, DataEvents::onConjureEntityDeath);
         bus.register(EBLivingDeathEvent.class, WandUpgradeItem::onPlayerKillMob);
+        bus.register(EBLivingDeathEvent.class, Disintegration::onLivingDeath);
     }
 
     private static void onItemPlaceInContainer(WizardryEventBus bus) {

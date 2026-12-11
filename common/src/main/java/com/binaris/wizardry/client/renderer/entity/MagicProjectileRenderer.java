@@ -1,6 +1,5 @@
 package com.binaris.wizardry.client.renderer.entity;
 
-import com.binaris.wizardry.api.content.entity.projectile.MagicProjectileEntity;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
@@ -10,22 +9,27 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 
-public class MagicProjectileRenderer<T extends MagicProjectileEntity> extends EntityRenderer<T> {
+public class MagicProjectileRenderer<T extends Entity> extends EntityRenderer<T> {
     private final boolean blend;
     private final ResourceLocation texture;
+    private final float renderScale;
 
     public MagicProjectileRenderer(EntityRendererProvider.Context context, ResourceLocation texture) {
-        super(context);
-        this.texture = texture;
-        this.blend = false;
+        this(context, texture, false);
     }
 
     public MagicProjectileRenderer(EntityRendererProvider.Context context, ResourceLocation texture, boolean blend) {
+        this(context, texture, blend, 0.7f);
+    }
+
+    public MagicProjectileRenderer(EntityRendererProvider.Context context, ResourceLocation texture, boolean blend, float renderScale) {
         super(context);
         this.texture = texture;
         this.blend = blend;
+        this.renderScale = renderScale;
     }
 
     @Override
@@ -39,7 +43,7 @@ public class MagicProjectileRenderer<T extends MagicProjectileEntity> extends En
             RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         }
 
-        float f2 = 0.7f;
+        float f2 = this.renderScale;
         poseStack.scale(f2, f2, f2);
 
         Tesselator tesselator = Tesselator.getInstance();

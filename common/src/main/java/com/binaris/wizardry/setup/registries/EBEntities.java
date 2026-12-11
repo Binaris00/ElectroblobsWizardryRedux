@@ -35,6 +35,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<LightningArrow>> LIGHTNING_ARROW = entity(LightningArrow::new, "lightning_arrow", MobCategory.MISC, 0.5f, 0.5f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<MagicFireballEntity>> MAGIC_FIREBALL = entity(MagicFireballEntity::new, "magic_fireball", MobCategory.MISC, 0.5f, 0.5f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<MagicMissileEntity>> MAGIC_MISSILE = entity(MagicMissileEntity::new, "magic_missile", MobCategory.MISC, 0.5f, 0.5f, MagicType.PROJECTILE);
+    public static final DeferredObject<EntityType<EmberEntity>> EMBER = entity(EmberEntity::new, "ember", MobCategory.MISC, 0.15f, 0.15f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<PoisonBombEntity>> POISON_BOMB = entity(PoisonBombEntity::new, "poison_bomb", MobCategory.MISC, 0.25f, 0.25f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<SmokeBombEntity>> SMOKE_BOMB = entity(SmokeBombEntity::new, "smoke_bomb", MobCategory.MISC, 0.25f, 0.25f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<SparkEntity>> SPARK = entity(SparkEntity::new, "spark", MobCategory.MISC, 0.25f, 0.25f, MagicType.PROJECTILE);

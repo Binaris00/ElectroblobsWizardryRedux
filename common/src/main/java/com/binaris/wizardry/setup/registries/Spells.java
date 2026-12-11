@@ -185,7 +185,7 @@ public final class Spells {
     // grapple
     // divination
     // empowering presence
-    // disintegration
+    public static final Spell DISINTEGRATION;
     public static final Spell COMBUSTION_RUNE;
     public static final Spell FROST_STEP;
     // paralysis
@@ -509,6 +509,8 @@ public final class Spells {
         IGNITE = spell("ignite", Ignite::new);
 
         FLAME_RAY = spell("flame_ray", FlameRay::new);
+
+        DISINTEGRATION = spell("disintegration", Disintegration::new);
 
         FREEZE = spell("freeze", Freeze::new);
 
