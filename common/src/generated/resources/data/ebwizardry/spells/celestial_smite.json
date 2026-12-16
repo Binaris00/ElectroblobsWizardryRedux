@@ -1,0 +1,29 @@
+{
+  "type": "ebwizardry:attack",
+  "base_properties": {
+    "damage": 8.0,
+    "descent_per_hit": 3.0,
+    "effect_duration": 10,
+    "effect_radius": 6,
+    "hit_count": 4,
+    "hit_interval": 10,
+    "range": 40.0
+  },
+  "chargeup": 25,
+  "cooldown": 200,
+  "cost": 100,
+  "element": "ebwizardry:healing",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:point",
+  "tier": "ebwizardry:master"
+}

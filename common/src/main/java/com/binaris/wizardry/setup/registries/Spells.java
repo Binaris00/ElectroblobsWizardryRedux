@@ -220,7 +220,7 @@ public final class Spells {
     public static final Spell FLAMECATCHER;
     public static final Spell ZOMBIE_APOCALYPSE;
     public static final Spell BOULDER;
-    // celestial smite
+    public static final Spell CELESTIAL_SMITE;
 
     // TEST SPELLS (SENSIBLES)
     public static final Spell OJOSPOCOS;
@@ -876,6 +876,8 @@ public final class Spells {
         SUMMON_ICE_GIANT = spell("summon_ice_giant", SummonIceGiant::new);
 
         RAY_OF_PURIFICATION = spell("ray_of_purification", RayOfPurification::new);
+
+        CELESTIAL_SMITE = spell("celestial_smite", CelestialSmite::new);
 
         ARCANE_LOCK = spell("arcane_lock", ArcaneLockSpell::new);
 

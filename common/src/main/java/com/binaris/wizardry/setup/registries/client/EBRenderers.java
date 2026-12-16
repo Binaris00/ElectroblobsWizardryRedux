@@ -46,6 +46,7 @@ public final class EBRenderers {
     public static void registerRenderers() {
         registerEntityRender(EBEntities.METEOR, MeteorRenderer::new);
         registerEntityRender(EBEntities.ARROW_RAIN, BlankRenderer::new);
+        registerEntityRender(EBEntities.CELESTIAL_SMITE, CelestialSmiteRenderer::new);
         registerEntityRender(EBEntities.FIRE_BOMB, ThrownItemRenderer::new);
         registerEntityRender(EBEntities.FIRE_BOMB, ThrownItemRenderer::new);
         registerEntityRender(EBEntities.SPARK_BOMB, ThrownItemRenderer::new);

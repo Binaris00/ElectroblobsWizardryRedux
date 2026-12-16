@@ -45,6 +45,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<DarknessOrbEntity>> DARKNESS_ORB = entity(DarknessOrbEntity::new, "darkness_orb", MobCategory.MISC, 0.5f, 0.5f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<MeteorEntity>> METEOR = entity(MeteorEntity::new, "meteor", MobCategory.MISC, 0.98f, 0.98f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<ArrowRainConstruct>> ARROW_RAIN = entity(ArrowRainConstruct::new, "arrow_rain", MobCategory.MISC, 3, 3, MagicType.CONSTRUCT);
+    public static final DeferredObject<EntityType<CelestialSmiteConstruct>> CELESTIAL_SMITE = entity(CelestialSmiteConstruct::new, "celestial_smite", MobCategory.MISC, 1, 1, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<ForceOrbEntity>> FORCE_ORB = entity(ForceOrbEntity::new, "force_orb", MobCategory.MISC, 0.25f, 0.25f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<BlizzardConstruct>> BLIZZARD = entity(BlizzardConstruct::new, "blizzard", MobCategory.MISC, 3, 3, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<FireSigilConstruct>> FIRE_SIGIL = entity(FireSigilConstruct::new, "fire_sigil", MobCategory.MISC, 0.2f, 0.2f, MagicType.CONSTRUCT);

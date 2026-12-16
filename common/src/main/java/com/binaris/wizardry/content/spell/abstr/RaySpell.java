@@ -16,6 +16,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.function.Predicate;
+
 /// Base class for spells that cast a ray from the caster's position or a location, affecting entities and blocks along
 /// the ray's path. The ray is traced using ray casting, and can be configured to detect liquids, ignore uncollidable blocks,
 /// and pass through entities.
@@ -40,6 +42,9 @@ public abstract class RaySpell extends Spell {
     protected double particleVelocity = 0;
     /// Whether the ray should ignore living entities when ray tracing, allowing it to pass through them.
     protected boolean ignoreLivingEntities = false;
+    /// Whether the ray should ignore all entities when ray tracing, allowing it to pass through both living and
+    /// non-living entities. Takes precedence over [#ignoreLivingEntities] for ray tracing.
+    protected boolean ignoreEntities = false;
     /// Whether the ray should treat liquid blocks (like water and lava) as solid and stop when it hits them.
     protected boolean hitLiquids = false;
     /// Whether the ray should ignore uncollidable blocks (like tall grass, flowers, etc.) when ray tracing.
@@ -92,6 +97,17 @@ public abstract class RaySpell extends Spell {
     /// @return this spell instance for method chaining
     public Spell ignoreLivingEntities(boolean ignoreLivingEntities) {
         this.ignoreLivingEntities = ignoreLivingEntities;
+        return this;
+    }
+
+    /// When set to true, the ray will ignore all entities when performing ray tracing, including non-living entities
+    /// such as items and projectiles, allowing it to pass through them and only collide with blocks. This takes
+    /// precedence over [#ignoreLivingEntities] for ray tracing.
+    ///
+    /// @param ignoreEntities true to ignore all entities, false to use the normal entity collision rules
+    /// @return this spell instance for method chaining
+    public Spell ignoreEntities(boolean ignoreEntities) {
+        this.ignoreEntities = ignoreEntities;
         return this;
     }
 
@@ -237,7 +253,13 @@ public abstract class RaySpell extends Spell {
         double range = ctx.modifiers().get(SpellModifiers.RANGE, property(DefaultProperties.RANGE));
         Vec3 endpoint = origin.add(direction.scale(range));
 
-        HitResult rayTrace = RayTracer.rayTrace(ctx.world(), ctx.caster(), origin, endpoint, aimAssist, hitLiquids, Entity.class, ignoreLivingEntities ? (entity) -> entity instanceof LivingEntity : RayTracer.ignoreEntityFilter(ctx.caster()));
+        Predicate<? super Entity> entityFilter = ignoreEntities
+                ? (entity) -> true
+                : ignoreLivingEntities
+                ? (entity) -> entity instanceof LivingEntity
+                : RayTracer.ignoreEntityFilter(ctx.caster());
+
+        HitResult rayTrace = RayTracer.rayTrace(ctx.world(), ctx.caster(), origin, endpoint, aimAssist, hitLiquids, Entity.class, entityFilter);
 
         boolean flag = false;
 
