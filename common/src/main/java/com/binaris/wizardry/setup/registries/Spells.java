@@ -152,7 +152,7 @@ public final class Spells {
     public static final Spell BANISH;
     // sixth sense
     public static final Spell DARK_VISION;
-    // clairvoyance
+    public static final Spell CLAIRVOYANCE;
     public static final Spell POCKET_WORKBENCH;
     // imbue weapon
     public static final Spell INVIGORATING_PRESENCE;
@@ -441,6 +441,8 @@ public final class Spells {
         ));
 
         FONT_OF_MANA = spell("font_of_mana", FontOfMana::new);
+
+        CLAIRVOYANCE = spell("clairvoyance", Clairvoyance::new);
 
         CONJURE_BLOCK = spell("conjure_block", ConjureBlock::new);
 
