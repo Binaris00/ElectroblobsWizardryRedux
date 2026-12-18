@@ -154,7 +154,7 @@ public final class Spells {
     public static final Spell DARK_VISION;
     public static final Spell CLAIRVOYANCE;
     public static final Spell POCKET_WORKBENCH;
-    // imbue weapon
+    public static final Spell IMBUE_WEAPON;
     public static final Spell INVIGORATING_PRESENCE;
     public static final Spell OAK_FLESH;
     // greater fireball
@@ -443,6 +443,8 @@ public final class Spells {
         FONT_OF_MANA = spell("font_of_mana", FontOfMana::new);
 
         CLAIRVOYANCE = spell("clairvoyance", Clairvoyance::new);
+
+        IMBUE_WEAPON = spell("imbue_weapon", ImbueWeapon::new);
 
         CONJURE_BLOCK = spell("conjure_block", ConjureBlock::new);
 

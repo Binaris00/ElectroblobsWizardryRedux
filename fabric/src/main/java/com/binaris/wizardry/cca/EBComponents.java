@@ -22,7 +22,6 @@ import dev.onyxstudios.cca.api.v3.item.ItemComponentFactoryRegistry;
 import dev.onyxstudios.cca.api.v3.item.ItemComponentInitializer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 
 /**
@@ -52,7 +51,7 @@ public class EBComponents implements EntityComponentInitializer, ItemComponentIn
     @Override
     public void registerItemComponentFactories(ItemComponentFactoryRegistry registry) {
         registry.register(ConjureItemSpell::isSummonableItem, CONJURE, ConjureDataHolder::new);
-        registry.register(item -> item instanceof TieredItem && RegistryUtils.isSafelyEnchantable(item), IMBUEMENT_ENCHANTS, ImbuementEnchantDataHolder::new);
+        registry.register(RegistryUtils::isSafelyEnchantable, IMBUEMENT_ENCHANTS, ImbuementEnchantDataHolder::new);
     }
 
     @Override

@@ -18,6 +18,7 @@ import com.binaris.wizardry.content.spell.fire.Disintegration;
 import com.binaris.wizardry.content.spell.lightning.Charge;
 import com.binaris.wizardry.content.spell.necromancy.CurseOfSoulbinding;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
+import com.binaris.wizardry.content.spell.sorcery.ImbueWeapon;
 import com.binaris.wizardry.core.AllyDesignation;
 import com.binaris.wizardry.core.ArtifactUtils;
 import com.binaris.wizardry.core.DataEvents;
@@ -114,6 +115,7 @@ public final class EBEventHelper {
 
     private static void onEntityJoinLevel(WizardryEventBus bus) {
         bus.register(EBEntityJoinLevelEvent.class, DataEvents::onMinionJoinLevel);
+        bus.register(EBEntityJoinLevelEvent.class, ImbueWeapon::onProjectileJoinLevel);
     }
 
     private static void onItemTossEvent(WizardryEventBus bus) {

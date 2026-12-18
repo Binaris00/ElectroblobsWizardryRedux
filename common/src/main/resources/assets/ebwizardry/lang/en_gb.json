@@ -1,4 +1,5 @@
 {
+  "enchantment.ebwizardry.magic_weapon": "Magic Weapon",
   "spell.discover": "Discovered the spell %s!",
   "spell.disabled": "%s has been disabled in the config",
   "spell.resist": "%s resisted %s",
@@ -402,7 +403,7 @@
   "spell.ebwizardry.ice_spikes.desc": "Causes razor-sharp ice spikes to rise from the ground where you are pointing, skewering any creatures caught amongst them.",
   "spell.ebwizardry.ice_statue.desc": "Freezes the target solid for 20 seconds or until broken out. The target cannot move or do anything while frozen but is also impervious to all damage.",
   "spell.ebwizardry.ignite.desc": "Sets the target on fire for 10 seconds. Also works like a flint and steel.",
-  "spell.ebwizardry.imbue_weapon.desc": "Temporarily imbues the first weapon on the caster's hotbar with magic, rendering it more effective. The magic wears off after 45 seconds.",
+  "spell.ebwizardry.imbue_weapon.desc": "Temporarily imbues the first weapon on the caster's hotbar with magic, greatly increasing its damage. Works with all weapons, including swords, axes, tridents, bows and crossbows. The magic wears off after 45 seconds.",
   "spell.ebwizardry.intimidate.desc": "Emits an intimidating growl which causes nearby creatures to run away in fear. Fear stricken creatures will recover after 30 seconds.",
   "spell.ebwizardry.invigorating_presence.desc": "Grants the caster and all nearby allies increased strength for 45 seconds.",
   "spell.ebwizardry.invisibility.desc": "Makes the caster invisible for 30 seconds.",

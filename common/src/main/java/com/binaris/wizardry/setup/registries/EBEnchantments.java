@@ -2,6 +2,7 @@ package com.binaris.wizardry.setup.registries;
 
 import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.api.content.DeferredObject;
+import com.binaris.wizardry.content.enchantment.MagicWeaponEnchantment;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.enchantment.Enchantment;
 
@@ -11,6 +12,8 @@ import java.util.Map;
 @SuppressWarnings("unused")
 public final class EBEnchantments {
     static Map<String, DeferredObject<Enchantment>> ENCHANTMENTS = new HashMap<>();
+
+    public static final DeferredObject<Enchantment> MAGIC_WEAPON = enchantment("magic_weapon", new MagicWeaponEnchantment());
 
     private EBEnchantments() {
     }

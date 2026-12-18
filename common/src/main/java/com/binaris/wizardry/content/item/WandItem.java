@@ -93,7 +93,9 @@ public class WandItem extends Item implements ICastItem, IManaItem, IWorkbenchIt
 
         PlayerCastContext ctx = createContext(level, player, user.getUsedItemHand(), castingTick, stack, spell);
 
-        if (spell.isInstantCast()) {
+        if (useTick < charge) {
+            spell.onCharge(ctx);
+        } else if (spell.isInstantCast()) {
             handleInstantSpellTick(ctx, spell, stack, useTick, charge);
         } else {
             handleContinuousSpellTick(ctx, spell, stack, useTick, charge);

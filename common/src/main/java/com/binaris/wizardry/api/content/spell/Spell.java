@@ -148,7 +148,6 @@ public abstract class Spell {
     ///
     /// @param ctx The context of the spell cast, containing information about the world, caster (if any), location (if any),
     ///            modifiers, etc.
-    @Deprecated
     public void onCharge(CastContext ctx) {
     }
 
