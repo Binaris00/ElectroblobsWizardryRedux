@@ -372,7 +372,7 @@ public final class EBItems {
     public static final DeferredObject<Item> FLAMECATCHER = item("flamecatcher", FlameCatcherItem::new, false, true);
     public static final DeferredObject<Item> FLAMING_AXE = item("flaming_axe", FlamingAxeItem::new, false, true);
     public static final DeferredObject<Item> FROST_AXE = item("frost_axe", FrostAxeItem::new, false, true);
-    public static final DeferredObject<Item> LIGHTNING_HAMMER = item("lightning_hammer", () -> new Item(new Item.Properties().stacksTo(1)), false, true);
+    public static final DeferredObject<Item> LIGHTNING_HAMMER = item("lightning_hammer", LightningHammerItem::new, false, true);
     //Bombs
     public static final DeferredObject<Item> FIREBOMB = item("firebomb", () -> new BombItem<>(EBEntities.FIRE_BOMB, EBSounds.ENTITY_FIREBOMB_THROW), true, true);
     public static final DeferredObject<Item> POISON_BOMB = item("poison_bomb", () -> new BombItem<>(EBEntities.POISON_BOMB, EBSounds.ENTITY_POISON_BOMB_THROW), true, true);

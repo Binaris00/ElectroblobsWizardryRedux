@@ -3,6 +3,7 @@ package com.binaris.wizardry.setup.registries.client;
 import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.api.content.DeferredObject;
 import com.binaris.wizardry.client.model.BoulderModel;
+import com.binaris.wizardry.client.model.HammerModel;
 import com.binaris.wizardry.client.model.IceGiantModel;
 import com.binaris.wizardry.client.model.RemnantModel;
 import com.binaris.wizardry.client.model.WizardModel;
@@ -41,6 +42,7 @@ public final class EBRenderers {
         consumer.accept(WizardModel.LAYER_LOCATION, WizardModel::createBodyLayer);
         consumer.accept(IceGiantModel.LAYER_LOCATION, IceGiantModel::createBodyLayer);
         consumer.accept(BoulderModel.LAYER_LOCATION, BoulderModel::createBodyLayer);
+        consumer.accept(HammerModel.LAYER_LOCATION, HammerModel::createBodyLayer);
     }
 
     public static void registerRenderers() {
@@ -114,6 +116,7 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.STORM_ELEMENTAL, BlankRenderer::new);
         registerEntityRender(EBEntities.BOULDER, BoulderRenderer::new);
         registerEntityRender(EBEntities.ZOMBIE_SPAWNER, ZombieSpawnerRenderer::new);
+        registerEntityRender(EBEntities.LIGHTNING_HAMMER, HammerRenderer::new);
 
     }
 

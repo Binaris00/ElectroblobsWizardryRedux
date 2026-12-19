@@ -11,6 +11,7 @@ import com.binaris.wizardry.content.data.SpellGlyphData;
 import com.binaris.wizardry.content.effect.ContainmentEffect;
 import com.binaris.wizardry.content.effect.DisintegrationMobEffect;
 import com.binaris.wizardry.content.entity.construct.BubbleConstruct;
+import com.binaris.wizardry.content.item.LightningHammerItem;
 import com.binaris.wizardry.content.item.RandomSpellBookItem;
 import com.binaris.wizardry.content.item.WandUpgradeItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
@@ -48,6 +49,7 @@ public final class EBEventHelper {
     public static void register() {
         WizardryEventBus bus = WizardryEventBus.getInstance();
         onLivingHurtEvent(bus);
+        onPlayerAttackEvent(bus);
         onLivingTickEvent(bus);
         onSpellPreCast(bus);
         onSpellPostCast(bus);
@@ -77,6 +79,10 @@ public final class EBEventHelper {
         bus.register(EBLivingHurtEvent.class, MagicMobEffect.EventCaller::callUserHurtEvent);
         bus.register(EBLivingHurtEvent.class, AllyDesignation::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, WandUpgradeItem::onLivingHurt);
+    }
+
+    private static void onPlayerAttackEvent(WizardryEventBus bus) {
+        bus.register(EBPlayerAttackEvent.class, LightningHammerItem::onPlayerAttack);
     }
 
     private static void onLivingTickEvent(WizardryEventBus bus) {

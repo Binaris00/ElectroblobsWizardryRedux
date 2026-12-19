@@ -131,7 +131,7 @@ public final class Spells {
     // wall of frost
     public static final Spell SUMMON_ICE_GIANT;
     // thunderstorm
-    // lightning hammer
+    public static final Spell LIGHTNING_HAMMER;
     public static final Spell PLAGUE_DARKNESS;
     public static final Spell SUMMON_SKELETON_LEGION;
     // summon shadow wraith
@@ -882,6 +882,8 @@ public final class Spells {
         RAY_OF_PURIFICATION = spell("ray_of_purification", RayOfPurification::new);
 
         CELESTIAL_SMITE = spell("celestial_smite", CelestialSmite::new);
+
+        LIGHTNING_HAMMER = spell("lightning_hammer", LightningHammer::new);
 
         ARCANE_LOCK = spell("arcane_lock", ArcaneLockSpell::new);
 
