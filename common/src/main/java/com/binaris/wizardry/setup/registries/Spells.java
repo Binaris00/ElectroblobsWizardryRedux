@@ -160,7 +160,7 @@ public final class Spells {
     // greater fireball
     public static final Spell FLAMING_WEAPON;
     public static final Spell ICE_LANCE;
-    // freezing weapon
+    public static final Spell FREEZING_WEAPON;
     public static final Spell ICE_SPIKES;
     public static final Spell LIGHTNING_PULSE;
     public static final Spell CURSE_OF_SOULBINDING;
@@ -188,7 +188,7 @@ public final class Spells {
     public static final Spell DISINTEGRATION;
     public static final Spell COMBUSTION_RUNE;
     public static final Spell FROST_STEP;
-    // paralysis
+    public static final Spell PARALYSIS;
     public static final Spell SHULKER_BULLET;
     public static final Spell CURSE_OF_UNDEATH;
     public static final Spell DRAGON_FIREBALL;
@@ -570,6 +570,8 @@ public final class Spells {
 
         PERMAFROST = spell("permafrost", Permafrost::new);
 
+        PARALYSIS = spell("paralysis", Paralysis::new);
+
         GROWTH_AURA = spell("growth_aura", GrowthAura::new);
 
         LEVITATION = spell("levitation", Levitation::new);
@@ -681,6 +683,8 @@ public final class Spells {
         DECAY = spell("decay", Decay::new);
 
         FLAMING_WEAPON = spell("flaming_weapon", FlamingWeapon::new);
+
+        FREEZING_WEAPON = spell("freezing_weapon", FreezingWeapon::new);
 
         CHARGE = spell("charge", Charge::new);
 

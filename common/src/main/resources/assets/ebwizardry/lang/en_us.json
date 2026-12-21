@@ -1,5 +1,6 @@
 {
   "enchantment.ebwizardry.magic_weapon": "Magic Weapon",
+  "enchantment.ebwizardry.freezing_weapon": "Freezing Weapon",
   "spell.discover": "Discovered the spell %s!",
   "spell.disabled": "%s has been disabled in the config",
   "spell.resist": "%s resisted %s",

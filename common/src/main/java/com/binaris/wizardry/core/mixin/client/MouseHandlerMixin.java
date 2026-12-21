@@ -2,6 +2,7 @@ package com.binaris.wizardry.core.mixin.client;
 
 import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.core.config.EBServerConfig;
+import com.binaris.wizardry.setup.registries.EBMobEffects;
 import com.binaris.wizardry.setup.registries.client.EBKeyBinding;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
@@ -14,6 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MouseHandler.class)
 public abstract class MouseHandlerMixin {
+
+    @Inject(method = "turnPlayer", at = @At("HEAD"), cancellable = true)
+    public void EBWIZARDRY$lockParalysisCamera(CallbackInfo ci) {
+        if (Minecraft.getInstance().player != null
+                && Minecraft.getInstance().player.hasEffect(EBMobEffects.PARALYSIS.get())) {
+            ci.cancel();
+        }
+    }
 
     @Inject(method = "onScroll", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isSpectator()Z"), cancellable = true)
     public void EBWIZARDRY$onScroll(long windowPointer, double xOffset, double yOffset, CallbackInfo ci) {

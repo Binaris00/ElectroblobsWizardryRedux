@@ -1,0 +1,23 @@
+{
+  "type": "ebwizardry:utility",
+  "base_properties": {
+    "effect_duration": 900
+  },
+  "chargeup": 25,
+  "cooldown": 70,
+  "cost": 35,
+  "element": "ebwizardry:ice",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:imbue",
+  "tier": "ebwizardry:advanced"
+}

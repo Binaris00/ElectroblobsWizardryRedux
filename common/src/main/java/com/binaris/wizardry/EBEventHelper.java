@@ -16,7 +16,9 @@ import com.binaris.wizardry.content.item.RandomSpellBookItem;
 import com.binaris.wizardry.content.item.WandUpgradeItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
 import com.binaris.wizardry.content.spell.fire.Disintegration;
+import com.binaris.wizardry.content.spell.ice.FreezingWeapon;
 import com.binaris.wizardry.content.spell.lightning.Charge;
+import com.binaris.wizardry.content.spell.lightning.Paralysis;
 import com.binaris.wizardry.content.spell.necromancy.CurseOfSoulbinding;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
 import com.binaris.wizardry.content.spell.sorcery.ImbueWeapon;
@@ -79,6 +81,8 @@ public final class EBEventHelper {
         bus.register(EBLivingHurtEvent.class, MagicMobEffect.EventCaller::callUserHurtEvent);
         bus.register(EBLivingHurtEvent.class, AllyDesignation::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, WandUpgradeItem::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, FreezingWeapon::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, Paralysis::onLivingHurt);
     }
 
     private static void onPlayerAttackEvent(WizardryEventBus bus) {

@@ -13,6 +13,7 @@ import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.content.enchantment.MagicWeaponEnchantment;
 import com.binaris.wizardry.content.spell.DefaultProperties;
+import com.binaris.wizardry.content.spell.ice.FreezingWeapon;
 import com.binaris.wizardry.core.config.EBServerConfig;
 import com.binaris.wizardry.core.platform.Services;
 import com.binaris.wizardry.setup.registries.EBEnchantments;
@@ -24,11 +25,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TieredItem;
+import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
@@ -109,9 +112,27 @@ public class ImbueWeapon extends Spell {
         Enchantment magicWeapon = EBEnchantments.MAGIC_WEAPON.get();
         int level = EnchantmentHelper.getItemEnchantmentLevel(magicWeapon, archer.getMainHandItem());
         if (level <= 0) level = EnchantmentHelper.getItemEnchantmentLevel(magicWeapon, archer.getOffhandItem());
-        if (level <= 0) return;
+        if (level > 0) arrow.setBaseDamage(arrow.getBaseDamage() + level * MagicWeaponEnchantment.DAMAGE_BONUS_PER_LEVEL);
 
-        arrow.setBaseDamage(arrow.getBaseDamage() + level * MagicWeaponEnchantment.DAMAGE_BONUS_PER_LEVEL);
+        ItemStack weapon = getProjectileWeapon(archer, arrow);
+        int freezingLevel = EnchantmentHelper.getItemEnchantmentLevel(EBEnchantments.FREEZING_WEAPON.get(), weapon);
+        if (freezingLevel > 0) FreezingWeapon.markFreezingArrow(arrow, freezingLevel);
+    }
+
+    private static ItemStack getProjectileWeapon(LivingEntity archer, AbstractArrow arrow) {
+        ItemStack mainHand = archer.getMainHandItem();
+        if (isFiringWeapon(mainHand, arrow)) return mainHand;
+
+        ItemStack offHand = archer.getOffhandItem();
+        if (isFiringWeapon(offHand, arrow)) return offHand;
+
+        return ItemStack.EMPTY;
+    }
+
+    private static boolean isFiringWeapon(ItemStack stack, AbstractArrow arrow) {
+        if (stack.isEmpty()) return false;
+        if (arrow instanceof ThrownTrident) return stack.getItem() instanceof TridentItem;
+        return stack.getItem() instanceof ProjectileWeaponItem;
     }
 
     private static void spawnChargeParticles(Level world, LivingEntity caster) {

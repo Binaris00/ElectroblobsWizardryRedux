@@ -74,15 +74,9 @@ public abstract class LivingEntityMixin {
     }
 
 
-    @Inject(at = @At("HEAD"), method = "jumpFromGround")
-    public void EBWIZARDRY$LivingEntityJump(CallbackInfo ci) {
-        if (livingEntity.hasEffect(EBMobEffects.FROST.get())) {
-            if (livingEntity.getEffect(EBMobEffects.FROST.get()).getAmplifier() == 0) {
-                livingEntity.setDeltaMovement(livingEntity.getDeltaMovement().x, 0.5, livingEntity.getDeltaMovement().z);
-            } else {
-                livingEntity.setDeltaMovement(livingEntity.getDeltaMovement().x, 0, livingEntity.getDeltaMovement().y);
-            }
-        }
+    @Inject(method = "tryAddFrost", at = @At("HEAD"), cancellable = true)
+    public void EBWIZARDRY$weakenFrostSlowdown(CallbackInfo ci) {
+        if (livingEntity.hasEffect(EBMobEffects.FROST.get())) ci.cancel();
     }
 
     @Inject(method = "die", at = @At("HEAD"))
