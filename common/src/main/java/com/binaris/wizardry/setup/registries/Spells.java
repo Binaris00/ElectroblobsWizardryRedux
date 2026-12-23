@@ -43,7 +43,7 @@ public final class Spells {
     public static final Spell SUMMON_ZOMBIE;
     // snare
     public static final Spell DART;
-    // light
+    public static final Spell LIGHT;
     public static final Spell TELEKINESIS;
     public static final Spell HEAL;
 
@@ -443,6 +443,8 @@ public final class Spells {
         FONT_OF_MANA = spell("font_of_mana", FontOfMana::new);
 
         CLAIRVOYANCE = spell("clairvoyance", Clairvoyance::new);
+
+        LIGHT = spell("light", Light::new);
 
         IMBUE_WEAPON = spell("imbue_weapon", ImbueWeapon::new);
 

@@ -72,6 +72,7 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.HAILSTORM, BlankRenderer::new);
         registerEntityRender(EBEntities.DECAY, DecayRenderer::new);
         registerEntityRender(EBEntities.REMNANT, RemnantRenderer::new);
+        registerEntityRender(EBEntities.MAGIC_LIGHT, MagicLightRenderer::new);
         registerEntityRender(EBEntities.WIZARD, WizardRenderer::new);
         registerEntityRender(EBEntities.EVIL_WIZARD, EvilWizardRenderer::new);
         registerEntityRender(EBEntities.ICE_GIANT, IceGiantRenderer::new);
