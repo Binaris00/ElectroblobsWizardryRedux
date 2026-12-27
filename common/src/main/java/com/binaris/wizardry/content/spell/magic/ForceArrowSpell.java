@@ -15,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 public class ForceArrowSpell extends ArrowSpell<ForceArrow> {
     public ForceArrowSpell() {
         super(ForceArrow::new);
+        this.soundValues(1, 1.3f, 0.2f);
     }
 
     @Override

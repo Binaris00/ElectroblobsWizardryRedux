@@ -26,6 +26,7 @@ public class ForceArrowRenderer extends EntityRenderer<ForceArrow> {
         RenderSystem.enableDepthTest();
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderTexture(0, arrowTextures);
+        RenderSystem.setShaderColor(1, 1, 1, 1);
         p_114488_.pushPose();
 
         RenderSystem.enableBlend();
@@ -79,7 +80,7 @@ public class ForceArrowRenderer extends EntityRenderer<ForceArrow> {
 
         for (int i = 0; i < 5; i++) {
             RenderSystem.setShaderColor(1, 1, 1, 1 - i * 0.2f);
-            float j = i + (arrow.tickCount % 3) / 3;
+            float j = i + (arrow.tickCount % 3) / 3.0f;
             float width = (float) (2.0d + (Math.sqrt(j * 2) - 0.6) * 2);
 
             buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
@@ -102,10 +103,10 @@ public class ForceArrowRenderer extends EntityRenderer<ForceArrow> {
         for (int i = 0; i < 4; ++i) {
             p_114488_.mulPose(Axis.XP.rotationDegrees(90.0F));
             buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-            buffer.vertex(-10.0D, -4.0D, 0.0F).uv(u1, v1).endVertex();
-            buffer.vertex(10.0D, -4.0D, 0.0F).uv(u2, v1).endVertex();
-            buffer.vertex(10.0D, 4.0D, 0.0F).uv(u2, v2).endVertex();
-            buffer.vertex(-10.0D, 4.0D, 0.0F).uv(u1, v2).endVertex();
+            buffer.vertex(p_114488_.last().pose(), -10.0F, -4.0F, 0.0F).uv(u1, v1).endVertex();
+            buffer.vertex(p_114488_.last().pose(), 10.0F, -4.0F, 0.0F).uv(u2, v1).endVertex();
+            buffer.vertex(p_114488_.last().pose(), 10.0F, 4.0F, 0.0F).uv(u2, v2).endVertex();
+            buffer.vertex(p_114488_.last().pose(), -10.0F, 4.0F, 0.0F).uv(u1, v2).endVertex();
             BufferUploader.drawWithShader(buffer.end());
         }
 
