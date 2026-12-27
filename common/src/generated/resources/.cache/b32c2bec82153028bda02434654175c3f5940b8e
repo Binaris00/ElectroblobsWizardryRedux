@@ -1,4 +1,5 @@
-// 1.20.1	2026-02-12T10:15:53.762860504	Tags for minecraft:block mod id ebwizardry
+// 1.20.1	2026-12-22T20:28:07.824197145	Tags for minecraft:block mod id ebwizardry
+317150e16a584f6d491c79777e301093226c6c3e data/ebwizardry/tags/blocks/bookshelf.json
 026654df8432db60dca779913e84fd4599e6f648 data/ebwizardry/tags/blocks/gilded_wood.json
 e069f5a0085146b16605a4294138f4bfce162d6d data/minecraft/tags/blocks/mineable/axe.json
 e46faecf292eec2ca96c30edfb80114c0b8feef9 data/minecraft/tags/blocks/mineable/pickaxe.json

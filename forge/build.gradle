@@ -125,11 +125,9 @@ publishMods {
     displayName = "[Forge] EbWizardry-Redux ${project.version} for ${minecraft_version}"
     modLoaders.add("forge")
 
-    additionalFiles.from(tasks.named("sourcesJar"))
-    additionalFiles.from(tasks.named("javadocJar"))
-
     curseforge {
         accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+                .orElse(providers.gradleProperty("curseforgeToken"))
         projectId = "1405790"
         minecraftVersions.add("1.20.1")
 
@@ -142,8 +140,12 @@ publishMods {
 
     modrinth {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+                .orElse(providers.gradleProperty("modrinthToken"))
         projectId = "s5qOekOc"
         minecraftVersions.add("1.20.1")
+
+        additionalFiles.from(tasks.named("sourcesJar"))
+        additionalFiles.from(tasks.named("javadocJar"))
 
         environment = CLIENT_AND_SERVER
 

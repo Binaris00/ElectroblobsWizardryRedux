@@ -1,1 +1,13 @@
+- feature: add Earthquake spell
+- feature: add Disintegration spell
+- feature: add Clairvoyance spell
+- feature: add Imbue Weapon spell
+- feature: add Lightning Hammer spell
+- feature: add Freezing Weapon spell
+- feature: add Paralysis spell
+- feature: add Light spell
+- feature: minion summon event pre/post
+- feature: added outline when you try to find bookshelfs using lecterns
+- feature: plain armor without element count as +stats for Magic (cost reduction)
 - fix: arcane workbench tooltip element wasn't showing spell element icon
+- fix: plain wands without element count as +stats for Magic
