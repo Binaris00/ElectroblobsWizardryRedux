@@ -32,6 +32,7 @@ public final class DefaultProperties {
     public static final SpellProperty<Integer> SUMMON_RADIUS = SpellProperty.intProperty("summon_radius");
     public static final SpellProperty<Float> KNOCKBACK = SpellProperty.floatProperty("knockback");
     public static final SpellProperty<Float> SPEED = SpellProperty.floatProperty("speed");
+    public static final SpellProperty<Float> FALL_SPEED = SpellProperty.floatProperty("fall_speed");
     public static final SpellProperty<Integer> SEEKING_STRENGTH = SpellProperty.intProperty("seeking_strength");
     public static final SpellProperty<Float> ACCELERATION = SpellProperty.floatProperty("acceleration");
     public static final SpellProperty<Integer> MAX_TARGETS = SpellProperty.intProperty("max_targets");

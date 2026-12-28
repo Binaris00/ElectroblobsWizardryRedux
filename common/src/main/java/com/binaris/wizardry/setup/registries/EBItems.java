@@ -288,7 +288,7 @@ public final class EBItems {
     public static final DeferredObject<Item> CHARM_BLACK_HOLE = charmArtifact("charm_black_hole", Rarity.EPIC, null);
     public static final DeferredObject<Item> CHARM_EXPERIENCE_TOME = charmArtifact("charm_experience_tome", Rarity.EPIC, changeModifiers(SpellModifiers.PROGRESSION, 1.5F, SpellModifiers.Operation.MULTIPLY_TOTAL));
     public static final DeferredObject<Item> CHARM_FEEDING = charmArtifact("charm_feeding", Rarity.UNCOMMON, new FeedingCharmEffect());
-    public static final DeferredObject<Item> CHARM_FLIGHT = charmArtifact("charm_flight", Rarity.RARE, changeModifiersIfCasting(() -> Spells.FLIGHT, SpellModifiers.POTENCY, 1.5f, SpellModifiers.Operation.MULTIPLY_TOTAL));
+    public static final DeferredObject<Item> CHARM_FLIGHT = charmArtifact("charm_flight", Rarity.RARE, changeModifiersIfCasting(SpellModifiers.POTENCY, 1.5f, SpellModifiers.Operation.MULTIPLY_TOTAL, () -> Spells.FLIGHT, () -> Spells.GLIDE));
     public static final DeferredObject<Item> CHARM_GROWTH = charmArtifact("charm_growth", Rarity.UNCOMMON, null);
     public static final DeferredObject<Item> CHARM_HAGGLER = charmArtifact("charm_haggler", Rarity.RARE, null);
     public static final DeferredObject<Item> CHARM_HUNGER_CASTING = charmArtifact("charm_hunger_casting", Rarity.RARE, new HungerCastingCharmEffect());

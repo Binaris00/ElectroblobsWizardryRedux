@@ -108,7 +108,7 @@ public final class Spells {
     public static final Spell DECAY;
     public static final Spell WATER_BREATHING;
     public static final Spell TORNADO;
-    // glide
+    public static final Spell GLIDE;
     // summon spirit horse
     public static final Spell SPIDER_SWARM;
     public static final Spell SLIME;
@@ -130,7 +130,7 @@ public final class Spells {
     public static final Spell ICE_AGE;
     // wall of frost
     public static final Spell SUMMON_ICE_GIANT;
-    // thunderstorm
+    public static final Spell THUNDERSTORM;
     public static final Spell LIGHTNING_HAMMER;
     public static final Spell PLAGUE_DARKNESS;
     public static final Spell SUMMON_SKELETON_LEGION;
@@ -556,6 +556,8 @@ public final class Spells {
 
         INVOKE_WEATHER = spell("invoke_weather", InvokeWeather::new);
 
+        THUNDERSTORM = spell("thunderstorm", Thunderstorm::new);
+
         OAK_FLESH = spell("oakflesh", () -> new BuffSpell(0.6f, 0.5f, 0.4f, EBMobEffects.OAKFLESH).soundValues(0.7f, 1.2f, 0.4f)
                 .assignProperties(SpellProperties.builder()
                         .assignBaseProperties(SpellTiers.ADVANCED, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT_UP, 20, 0, 50)
@@ -589,6 +591,8 @@ public final class Spells {
         POCKET_WORKBENCH = spell("pocket_workbench", PocketWorkbench::new);
 
         FLIGHT = spell("flight", Flight::new);
+
+        GLIDE = spell("glide", Glide::new);
 
         BANISH = spell("banish", Banish::new);
 
