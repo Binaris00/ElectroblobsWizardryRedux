@@ -27,7 +27,6 @@
     "accessor.BlazeAccessor",
     "accessor.CriteriaAccessor",
     "accessor.FallingBlockEntityAccessor",
-    "accessor.ItemPropertiesAccessor",
     "accessor.MerchantMenuAccessor",
     "accessor.MobGoalsAccessor",
     "accessor.RCBEAccessor",
@@ -45,7 +44,8 @@
     "client.ItemInHandRendererMixin",
     "client.LocalPlayerMixin",
     "client.MouseHandlerMixin",
-    "client.LivingEntityRendererMixin"
+    "client.LivingEntityRendererMixin",
+    "accessor.ItemPropertiesAccessor"
   ],
   "server": [
   ],
