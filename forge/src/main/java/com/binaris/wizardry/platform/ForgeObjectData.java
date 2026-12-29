@@ -8,7 +8,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 
@@ -55,9 +57,10 @@ public class ForgeObjectData implements IObjectData {
     }
 
     @Override
-    public ArcaneLockData getArcaneLockData(BlockEntity blockEntity) {
-        return blockEntity.getCapability(ArcaneLockDataHolder.INSTANCE)
-                .orElse(new ArcaneLockDataHolder(blockEntity));
+    public @Nullable ArcaneLockData getArcaneLockData(@Nullable BlockEntity blockEntity) {
+        if (!(blockEntity instanceof BaseContainerBlockEntity container)) return null;
+        return container.getCapability(ArcaneLockDataHolder.INSTANCE)
+                .orElse(new ArcaneLockDataHolder(container));
     }
 
     @Override

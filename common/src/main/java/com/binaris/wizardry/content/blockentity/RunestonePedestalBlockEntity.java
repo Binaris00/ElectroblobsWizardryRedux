@@ -95,6 +95,10 @@ public class RunestonePedestalBlockEntity extends BlockEntity {
         if (pedestal.linkedPos == null) {
             pedestal.tryLinkContainer(pos);
             if (!pedestal.natural) return;
+        } else if (!pedestal.activated && !pedestal.conquered && level.getGameTime() % 20 == 0 && !pedestal.hasLinkedContainer()) {
+            // The linked container was removed before the event started; try to link a valid one again
+            pedestal.tryLinkContainer(pos);
+            if (!pedestal.natural) return;
         }
 
         long gameTime = level.getGameTime();
@@ -132,11 +136,22 @@ public class RunestonePedestalBlockEntity extends BlockEntity {
         });
         spawnedWizards.clear();
 
-        if (linkedPos != null) {
-            ArcaneLockData data = Services.OBJECT_DATA.getArcaneLockData(level.getBlockEntity(linkedPos));
-            if (data != null) data.clearArcaneLockOwner();
-        }
+        clearArcaneLockOwner(linkedPos);
         sync();
+    }
+
+    /// Whether the block entity at [linkedPos] still exists and is a container.
+    private boolean hasLinkedContainer() {
+        return linkedPos != null && level != null && level.getBlockEntity(linkedPos) instanceof RandomizableContainerBlockEntity;
+    }
+
+    /// Clears the arcane lock owner of the container at the given position, if it still exists.
+    private void clearArcaneLockOwner(@Nullable BlockPos pos) {
+        if (pos == null || level == null) return;
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity == null) return;
+        ArcaneLockData data = Services.OBJECT_DATA.getArcaneLockData(blockEntity);
+        if (data != null) data.clearArcaneLockOwner();
     }
 
     private static void regenerate(RunestonePedestalBlockEntity pedestal, BlockPos pos) {
@@ -265,8 +280,7 @@ public class RunestonePedestalBlockEntity extends BlockEntity {
         playersInContainment.clear();
 
         spawnConqueredParticles();
-        ArcaneLockData data = Services.OBJECT_DATA.getArcaneLockData(level.getBlockEntity(linkedPos));
-        if (data != null) data.clearArcaneLockOwner();
+        clearArcaneLockOwner(linkedPos);
 
         conquered = true;
         regenerationTime = level.getGameTime() + REGENERATION_DELAY_TICKS;

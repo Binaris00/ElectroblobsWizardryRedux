@@ -10,6 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import javax.annotation.Nullable;
@@ -71,7 +72,8 @@ public class FabricObjectData implements IObjectData {
     }
 
     @Override
-    public ArcaneLockData getArcaneLockData(BlockEntity blockEntity) {
-        return EBComponents.ARCANE_LOCK_DATA.get(blockEntity);
+    public @Nullable ArcaneLockData getArcaneLockData(@Nullable BlockEntity blockEntity) {
+        if (!(blockEntity instanceof BaseContainerBlockEntity container)) return null;
+        return EBComponents.ARCANE_LOCK_DATA.getNullable(container);
     }
 }

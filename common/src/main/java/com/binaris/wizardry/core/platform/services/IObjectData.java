@@ -86,7 +86,9 @@ public interface IObjectData {
 
     /// Gets the arcane lock data for the given block entity.
     ///
-    /// @param blockEntity The block entity whose arcane lock data is to be retrieved.
-    /// @return The ArcaneLockData associated with the block entity.
-    ArcaneLockData getArcaneLockData(BlockEntity blockEntity);
+    /// @param blockEntity The block entity whose arcane lock data is to be retrieved, may be null.
+    /// @return The ArcaneLockData associated with the block entity, or null if there is none (e.g. the block entity is
+    /// missing or is not a container).
+    @Nullable
+    ArcaneLockData getArcaneLockData(@Nullable BlockEntity blockEntity);
 }
